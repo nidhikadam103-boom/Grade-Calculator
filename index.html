@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body{
+            background-color:#ede9fe ;
+            font-family: Arial, Helvetica, sans-serif;
+            padding: 40px;
+        }
+
+        #container
+        {
+            background-color:#f5f3ff ;
+            max-width: 500px;
+            margin:auto ;
+            padding: 40px;
+            border-radius: 14px;
+        }
+
+        h1,p,#result
+        {
+            text-align: center;
+        }
+
+        input
+        {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border: 1px solid #c4b5fd;
+            border-radius: 8px;
+        }
+
+        button{
+            background-color: #6d28d9;
+            color:white ;
+            padding: 14px;
+            border-radius:8px ;
+            border: 0px;
+            margin: 20px 5px;
+            font-weight: bold;
+        }
+
+        button:hover
+        {
+            transform: translateY(-5px);
+        }
+
+        #result
+        {
+            background-color:white ;
+            border-radius: 8px;
+            padding:16px ;
+            display: none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div id="container">
+
+        <h1>Student Grade Calculator</h1>
+        <p>Enter your subject marks below</p>
+
+        <div id="marks">
+
+            <input type="number" id="maths" placeholder="Mathematics Marks">
+            <input type="number" id="physics" placeholder="Physics Marks">
+            <input type="number" id="chemistry" placeholder="Chemistry Marks">
+            <input type="number" id="english" placeholder="English Marks">
+            <input type="number" id="programming" placeholder="Programming Marks">
+
+        </div>
+
+        <div id="actions">
+            <button onclick="calculate()">Calculate Result</button>
+        </div>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let box = document.getElementById("result")
+
+        function calculate()
+        {
+            let m = Number(document.getElementById("maths").value)
+            let p = Number(document.getElementById("physics").value)
+            let c = Number(document.getElementById("chemistry").value)
+            let e = Number(document.getElementById("english").value)
+            let pr = Number(document.getElementById("programming").value)
+
+            let total = m+p+c+e+pr
+
+            let percentage = (total/500)*100
+
+            box.style.display="block"
+
+            if(m<35 || p<35 || c<35 || e<35 || pr<35)
+            {
+                box.innerText="Total Marks: "+total+
+                "\nPercentage: "+percentage+"%"+
+                "\nResult: FAIL"
+            }
+            else
+            {
+                box.innerText="Total Marks: "+total+
+                "\nPercentage: "+percentage+"%"+
+                "\nResult: PASS"
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
